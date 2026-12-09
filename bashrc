@@ -1,10 +1,9 @@
 [[ $- != *i* ]] && return
 
-# MODELS_TEXT_SMALL:    google/gemini-3.1-flash-lite openai/gpt-5.4-nano     qwen/qwen3-coder
+# MODELS_TEXT_SMALL:    google/gemini-3.5-flash-lite openai/gpt-5.4-nano     qwen/qwen3-coder
 # MODELS_TEXT_MEDIUM:   google/gemini-3.8-flash-preview           openai/gpt-5.4-mini anthropic/claude-sonnet-4.6
-# MODELS_TEXT_LARGE:    google/gemini-4-argon openai/gpt-5.4-pro  anthropic/claude-opus-4.6
-MODEL_TEXT_LARGE="anthropic/claude-opus-5.5"
-#$MODEL_TEXT_MEDIUM="google/gemini-3.8-flash"
+# MODELS_TEXT_LARGE:    google/gemini-4-argon openai/gpt-5.4-pro  anthropic/claude-opus-5.5
+MODEL_TEXT_LARGE="google/gemini-4-neon" #anthropic/claude-opus-5.5
 MODEL_TEXT_MEDIUM="deepseek/deepseek-v4.1-flash-1017"
 MODEL_TEXT_SMALL="google/gemini-3.5-flash-lite"
 
@@ -15,15 +14,11 @@ HISTSIZE=10000
 PROMPT_COMMAND="history -a; history -c; history -r; $PROMPT_COMMAND"
 shopt -s histappend
 
-# alias
 #--- quick list
-alias r="cd ~/wte/dev && go run ."
-alias fd="fd --color=never"
-alias vd='cd ~/wte/dev && nvim +22 ~/wte/dev/cmd/create.ts'
-alias vw='cd ~/wte/web-template && nvim .'
-#----
+#---- alias
 alias ai="~/wte/ai/dist/ai.mjs"
 alias commit="ai commit -m ${MODEL_TEXT_MEDIUM}"
+alias fd="fd --color=never"
 alias ga="git add"
 alias gb="git branch"
 alias gba="git branch -a"
@@ -41,19 +36,24 @@ alias gsw="git switch"
 alias gswd="git switch dev"
 alias gswm="git switch master"
 alias gwip="git commit -am 'WIP'; git push;"
+alias j="node ~/wte/jobs/main.js"
+alias jc="j cover-letter"
+alias jd="j detail"
+alias jdq="j question"
+alias jr="j resume"
 alias l="ls -F"
 alias lg="lazygit"
 alias nn="~/notes/scripts/newnote.sh"
 alias q="ai text -m ${MODEL_TEXT_MEDIUM} --status"
-alias qq="ai text -m ${MODEL_TEXT_LARGE}"
+alias qq="ai text -m ${MODEL_TEXT_LARGE} --status"
 alias rss="node ~/wte/rss/main.ts"
 alias sb="source ~/.bashrc"
 alias skb="setxkbmap -option caps:escape && setxkbmap -option altwin:swap_alt_win"
-alias v="nvim"
-alias vb="nvim +19 ~/.bashrc"
-alias vn="nvim ~/.config/nvim/init.lua"
-alias vt="nvim ~/wte/notes/todo.md"
-alias vv="nvim -c \"normal '0'\""
+alias v="vim"
+alias vb="vim +21 ~/.bashrc"
+alias vn="vim ~/.config/nvim/init.lua"
+alias vt="vim ~/wte/notes/todo.md"
+alias vv="vim -c \"normal '0'\""
 
 # functions
 parse_git_branch() {
