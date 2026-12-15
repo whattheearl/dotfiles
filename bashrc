@@ -1,8 +1,8 @@
 [[ $- != *i* ]] && return
 
-# MODELS_TEXT_SMALL:    google/gemini-3.5-flash-lite openai/gpt-5.4-nano     qwen/qwen3-coder
-# MODELS_TEXT_MEDIUM:   google/gemini-3.8-flash-preview           openai/gpt-5.4-mini anthropic/claude-sonnet-4.6
-# MODELS_TEXT_LARGE:    google/gemini-4-argon openai/gpt-5.4-pro  anthropic/claude-opus-5.5
+# MODELS_TEXT_SMALL:    google/gemini-3.5-flash-lite	openai/gpt-5.4-nano     qwen/qwen3-coder
+# MODELS_TEXT_MEDIUM:   google/gemini-3.8-flash		openai/gpt-5.4-mini	anthropic/claude-sonnet-5.5
+# MODELS_TEXT_LARGE:    google/gemini-4-argon 		openai/gpt-5.4-pro  	anthropic/claude-opus-5.5
 MODEL_TEXT_LARGE="google/gemini-4-neon" #anthropic/claude-opus-5.5
 MODEL_TEXT_MEDIUM="deepseek/deepseek-v4.1-flash-1017"
 MODEL_TEXT_SMALL="google/gemini-3.5-flash-lite"
