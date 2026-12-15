@@ -35,6 +35,7 @@ yay --noconfirm --needed -S \
 	rbw \
 	ripgrep \
 	rsync \
+	slop \
 	spotify \
 	sqlite \
 	steam \
