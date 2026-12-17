@@ -17,6 +17,7 @@ yay --noconfirm --needed -S \
 	docker \
 	docker-buildx \
 	docker-compose \
+	dunst \
 	fd \
 	feh \
 	flameshot \
