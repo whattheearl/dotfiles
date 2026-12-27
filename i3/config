@@ -49,6 +49,8 @@ bindsym $mod+shift+q kill
 bindsym $mod+shift+r mode "resize"
 bindsym $mod+shift+Return exec $browser
 bindsym $mod+shift+s exec $terminal -e /home/jon/wte/dotfiles/scripts/select-sink.sh
+bindsym $mod+shift+Up exec $terminal -e /home/jon/wte/dotfiles/scripts/3840x2160.sh
+bindsym $mod+shift+Down exec $terminal -e /home/jon/wte/dotfiles/scripts/2560x1440.sh
 bindsym $mod+shift+space exec --no-startup-id dmenu_run
 bindsym $mod+shift+x exec "shutdown -h now"
 bindsym $mod+space focus mode_toggle
