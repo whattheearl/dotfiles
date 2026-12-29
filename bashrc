@@ -66,35 +66,6 @@ parse_git_branch() {
     [[ ! -z $branch ]] && echo " $branch"
 }
 
-agent() {
-    bwrap \
-        --unshare-all \
-        --clearenv \
-        --share-net \
-        --die-with-parent \
-        --setenv PATH $PATH \
-        --setenv HOME $HOME \
-        --setenv TERM $TERM \
-        --ro-bind /etc /etc \
-        --ro-bind /lib /lib \
-        --ro-bind /usr /usr \
-        --ro-bind-try /lib64 /lib64 \
-        --proc /proc \
-        --dev /dev \
-        --tmpfs /tmp \
-        --tmpfs /dev/shm \
-        --ro-bind $HOME/.ripgreprc $HOME/.ripgreprc \
-        --ro-bind $HOME/.bashrc $HOME/.bashrc \
-        --ro-bind $HOME/.config/nvim $HOME/.config/nvim \
-        --bind $HOME/.pi $HOME/.pi \
-        --bind $HOME/.harness $HOME/.harness \
-        --bind $HOME/wte/agent $HOME/wte/agent \
-        --bind $HOME/wte/harness $HOME/wte/harness \
-        --bind $PWD /sbx/"$(basename $PWD)" \
-        --chdir /sbx/"$(basename $PWD)" \
-        bash -c "OPENAI_BASE_URL=https://openrouter.ai/api/v1 OPENAI_API_KEY=$OPENROUTER node $HOME/wte/agent/main.ts $@"
-}
-
 function sbx() {
     bwrap \
         --unshare-all \
@@ -108,6 +79,8 @@ function sbx() {
         --ro-bind /lib /lib \
         --ro-bind /usr /usr \
         --ro-bind-try /lib64 /lib64 \
+        --ro-bind-try /etc/resolv.conf /run/systemd/resolve/stub-resolv.conf \
+        --ro-bind-try /run/systemd/resolve/stub-resolv.conf /run/systemd/resolve/stub-resolv.conf \
         --proc /proc \
         --dev /dev \
         --tmpfs /tmp \
@@ -116,7 +89,6 @@ function sbx() {
         --ro-bind $HOME/.bashrc $HOME/.bashrc \
         --bind $HOME/.pi $HOME/.pi \
         --bind $HOME/.harness $HOME/.harness \
-        --bind $HOME/wte/agent $HOME/wte/agent \
         --bind $HOME/wte/harness $HOME/wte/harness \
         --bind $PWD /sbx/"$(basename $PWD)" \
         --chdir /sbx/"$(basename $PWD)" \
