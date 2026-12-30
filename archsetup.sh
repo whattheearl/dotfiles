@@ -25,7 +25,6 @@ yay --noconfirm --needed -S \
 	gcc \
 	htop \
 	jq \
-	lazygit \
 	librewolf \
 	llama.cpp-vulkan \
 	man \

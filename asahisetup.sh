@@ -18,7 +18,6 @@ sudo dnf install -y \
 	fzf \
 	git \
 	htop \
-	lazygit \
 	librewolf \
 	luarocks \
 	make \
