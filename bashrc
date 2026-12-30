@@ -15,8 +15,7 @@ PROMPT_COMMAND="history -a; history -c; history -r; $PROMPT_COMMAND"
 shopt -s histappend
 
 #---- alias
-alias ai="~/wte/ai/dist/ai.mjs"
-alias commit="ai commit -m ${MODEL_TEXT_MEDIUM}"
+alias commit="ai commit -l"
 alias fd="fd --color=never"
 alias ga="git add"
 alias gb="git branch"
@@ -35,7 +34,7 @@ alias gsw="git switch"
 alias gswd="git switch dev"
 alias gswm="git switch master"
 alias gwip="git commit -am 'WIP'; git push;"
-alias h="harness"
+alias h="node --env-file ~/wte/harness/.env ~/wte/harness/main.js --provider openrouter --model deepseek/deepseek-v4.1-flash-1214"
 alias j="node ~/wte/jobs/main.js"
 alias jc="j cover-letter"
 alias jd="j detail"
