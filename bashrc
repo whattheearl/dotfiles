@@ -52,10 +52,10 @@ alias rss="node ~/wte/rss/main.ts"
 alias sb="source ~/.bashrc"
 alias skb="setxkbmap -option caps:escape && setxkbmap -option altwin:swap_alt_win"
 alias v="nvim"
-alias vb="nvim +21 ~/.bashrc"
-alias ve="nvim -c \"normal '0'\""
-alias vn="nvim ~/.config/nvim/init.lua"
-alias vt="nvim ~/wte/notes/todo.md"
+alias vb="v +21 ~/.bashrc"
+alias ve="v -c \"normal '0'\""
+alias vn="v ~/.config/nvim/init.lua"
+alias vt="v ~/wte/notes/todo.md"
 
 # functions
 parse_git_branch() {
